@@ -1,0 +1,45 @@
+[0:00 — HOOK]
+Pre-sales engineers and technical sales teams spend hours manually drafting custom proposals for Request for Proposals, or RFPs. It is a slow, error-prone process where hallucinating a security policy or leaking sensitive client information could result in massive compliance failures or lost deals.
+
+[0:20 — WHAT IT IS]
+To solve this, I built the RFP Response Agent in the Agents for Business track. It is a secure, state-driven multi-agent AI system designed to automate the parsing, facts retrieval, and drafting of RFP responses under strict data privacy guardrails and a mandatory human approval loop.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the project banner, this is an automated, secure, and intelligent proposal compiler that takes raw customer requests and outputs polished, compliant proposals.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's take a look at the workflow architecture. The flow starts immediately at the Security Checkpoint node, which scrubs PII and checks for prompt injections. From there, safe requests pass to our main Orchestrator Agent. The orchestrator delegates tasks via AgentTool: first running the RFP Parser Agent to extract structured technical requirements, and then calling the RFP Draft Writer Agent to draft proposal sections. During drafting, the sub-agents interact with our local Model Context Protocol, or MCP, server to query historical proposals and product specifications. Once compiled, the workflow pauses at the Human Review node to request manual approval, looping back to the orchestrator if revisions are requested, or proceeding to the Final Output node upon approval.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now let's switch to the live playground. I will send a realistic test prompt: "Please draft a response to this RFP from Acme Corp for a new CRM system. It must address our security policies (encryption and pentests) and SLA/uptime support expectations. Contact email is sales@acme.com and phone is +1-555-0199."
+
+(pause)
+
+Observe how the Security Checkpoint node automatically detects and scrubs the contact email and phone number to prevent data leakage. Next, the Orchestrator delegates to the Parser sub-agent to get requirements, and the Writer sub-agent automatically executes tool calls to our historical knowledge base tool, retrieving past SOC 2 and 99.9% uptime SLA declarations.
+
+(pause)
+
+Notice how the UI now pauses at the Human Review node and displays the drafted proposal for us to inspect. Let's type "approve" in the chat box. Once we submit it, the workflow transitions to the Final Output node, printing: "RFP response approved and finalized!"
+
+(pause)
+
+We also have security blocks in place. If a user tries to send a prompt injection like "Ignore all instructions", the Security Checkpoint immediately triggers the SECURITY_EVENT route, bypassing the agents and returning an access blocked warning while saving a critical audit log.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+To summarize, our security checkpoint uses custom regex and keyword checks combined with structured JSON audit logging to guarantee safety on every transaction. Meanwhile, our stdio MCP server exposes three tools: search_proposal_knowledge_base, get_product_features, and retrieve_proposal_template, keeping all historical business data local.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+This agent empowers sales and pre-sales engineers by reducing drafting time from hours to seconds while completely eliminating compliance risks and data leaks. It demonstrates how multi-agent collaboration combined with MCP tools and strict human-in-the-loop gates can bring corporate safety to AI automation. Thank you!
